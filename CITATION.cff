@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Davis"
     given-names: "Brian"
+doi: 10.5281/zenodo.24992310
 license: MIT
 keywords:
   - computational-geometry

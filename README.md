@@ -1,5 +1,7 @@
 # `lensGraft`
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24992310.svg)](https://doi.org/10.5281/zenodo.24992310)
+
 **Sparse Geometric Triangulation Repair for 2D & 3D Euclidean TSP and Minimum-Weight Triangulation**
 
 `lensGraft` is a concise (~10-line), spatial-index-free geometric candidate-set grafting operator on straight-line Euclidean graphs. Starting from a 2D or 3D Delaunay triangulation, **two passes** of the same local angular test recover 99.92%–100.00% of optimal Euclidean TSP edges and 99.78% of exact Minimum-Weight Triangulation (MWT) edges—lying strictly on the Pareto frontier against pure geometric $O(n \log n)$ baselines (`k-NN`, `Quadrant 2/3-NN`, `Fixed Yao-6/8`, `3D Octant 2-NN`).
@@ -55,4 +57,4 @@ See [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) and [FINDINGS_WINS.md](FINDINGS_W
 
 ## Citation & License
 
-Licensed under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff) for citation metadata and [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for third-party data and solver credits.
+Licensed under the [MIT License](LICENSE). Permanently archived on Zenodo: **[DOI: 10.5281/zenodo.24992310](https://doi.org/10.5281/zenodo.24992310)**. See [CITATION.cff](CITATION.cff) for citation metadata and [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for third-party data and solver credits.
