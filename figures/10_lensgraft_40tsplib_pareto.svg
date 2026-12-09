@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+<rect width="1200" height="720" fill="#F8FAFC"/>
+<rect x="24.0" y="24.0" width="1152.0" height="672.0" rx="14" fill="#FFFFFF" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="60.0" y="72.0" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F172A" text-anchor="start">40 Official TSPLIB Maps (14,048 Optimal Edges): The lensGraft Pareto Frontier</text>
+<text x="60.0" y="98.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14" fill="#475569" text-anchor="start">Blue = *1-Pass lensGraft (180°→250°)  •  Green = *2-Pass lensGraft (240°→185°..225°)  •  Grey = Existing baselines</text>
+<rect x="115.0" y="135.0" width="930.0" height="465.0" fill="#FCFDFE" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.2"/>
+<line x1="158.5" y1="135.0" x2="158.5" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="158.5" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">5</text>
+<line x1="245.4" y1="135.0" x2="245.4" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="245.4" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">6</text>
+<line x1="332.3" y1="135.0" x2="332.3" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="332.3" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">7</text>
+<line x1="419.2" y1="135.0" x2="419.2" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="419.2" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">8</text>
+<line x1="506.1" y1="135.0" x2="506.1" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="506.1" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">9</text>
+<line x1="593.0" y1="135.0" x2="593.0" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="593.0" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">10</text>
+<line x1="680.0" y1="135.0" x2="680.0" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="680.0" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">11</text>
+<line x1="766.9" y1="135.0" x2="766.9" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="766.9" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">12</text>
+<line x1="853.8" y1="135.0" x2="853.8" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="853.8" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">13</text>
+<line x1="940.7" y1="135.0" x2="940.7" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="940.7" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">14</text>
+<line x1="1027.6" y1="135.0" x2="1027.6" y2="600.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="1027.6" y="624.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="middle">15</text>
+<line x1="115.0" y1="600.0" x2="1045.0" y2="600.0" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="605.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.20%</text>
+<text x="1057.0" y="605.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">112</text>
+<line x1="115.0" y1="541.9" x2="1045.0" y2="541.9" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="546.9" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.30%</text>
+<text x="1057.0" y="546.9" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">98</text>
+<line x1="115.0" y1="483.7" x2="1045.0" y2="483.7" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="488.7" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.40%</text>
+<text x="1057.0" y="488.7" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">84</text>
+<line x1="115.0" y1="425.6" x2="1045.0" y2="425.6" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="430.6" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.50%</text>
+<text x="1057.0" y="430.6" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">70</text>
+<line x1="115.0" y1="367.5" x2="1045.0" y2="367.5" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="372.5" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.60%</text>
+<text x="1057.0" y="372.5" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">56</text>
+<line x1="115.0" y1="309.4" x2="1045.0" y2="309.4" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="314.4" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.70%</text>
+<text x="1057.0" y="314.4" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">42</text>
+<line x1="115.0" y1="251.3" x2="1045.0" y2="251.3" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="256.3" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.80%</text>
+<text x="1057.0" y="256.3" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">28</text>
+<line x1="115.0" y1="193.1" x2="1045.0" y2="193.1" stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="4,4"/>
+<text x="103.0" y="198.1" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">99.90%</text>
+<text x="1057.0" y="198.1" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">14</text>
+<line x1="115.0" y1="135.0" x2="1045.0" y2="135.0" stroke="#E2E8F0" stroke-width="1.0"/>
+<text x="103.0" y="140.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#475569" text-anchor="end">100.00%</text>
+<text x="1057.0" y="140.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start">0</text>
+<text x="580.0" y="656.0" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A" text-anchor="middle">Average Vertex Degree (2|E| / n)  —  Lower is Sparser &amp; Faster</text>
+<text x="43.0" y="121.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">Optimal Recall (%)</text>
+<text x="1057.0" y="121.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B" text-anchor="start">Missed Edges</text>
+<circle cx="232.3" cy="561.1" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="242.3" y="577.1" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="start">Plain Delaunay (99.27%)</text>
+<circle cx="376.6" cy="316.9" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="386.6" y="330.9" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="start">Delaunay + 5-NN (99.69%)</text>
+<circle cx="545.2" cy="362.8" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="535.2" y="376.8" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="end">8-NN (99.61%)</text>
+<circle cx="604.3" cy="358.2" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="616.3" y="362.2" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="start">Quadrant 2-NN (99.62%)</text>
+<circle cx="608.7" cy="242.5" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="620.7" y="256.5" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="start">All Delaunay Quads (99.81%)</text>
+<circle cx="632.1" cy="234.4" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="644.1" y="230.4" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="start">Delaunay + Q2NN (99.83%)</text>
+<circle cx="1002.4" cy="205.3" r="5.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="990.4" y="223.3" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="end">Quadrant 3-NN (99.88%)</text>
+<polygon points="159.3,343.6 165.8,350.1 159.3,356.6 152.8,350.1" fill="#FFFFFF" fill-opacity="1.00" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="159.3" y1="343.6" x2="165.8" y2="350.1" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="165.8" y1="350.1" x2="159.3" y2="356.6" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="159.3" y1="356.6" x2="152.8" y2="350.1" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="152.8" y1="350.1" x2="159.3" y2="343.6" stroke="#94A3B8" stroke-width="2.2"/>
+<text x="171.3" y="364.1" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">LKH POPMUSIC (k=5)</text>
+<polygon points="224.5,294.2 231.0,300.7 224.5,307.2 218.0,300.7" fill="#FFFFFF" fill-opacity="1.00" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="224.5" y1="294.2" x2="231.0" y2="300.7" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="231.0" y1="300.7" x2="224.5" y2="307.2" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="224.5" y1="307.2" x2="218.0" y2="300.7" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="218.0" y1="300.7" x2="224.5" y2="294.2" stroke="#94A3B8" stroke-width="2.2"/>
+<text x="236.5" y="294.7" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">LKH ALPHA (k=5)</text>
+<polygon points="228.9,144.8 235.4,151.3 228.9,157.8 222.4,151.3" fill="#FFFFFF" fill-opacity="1.00" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="228.9" y1="144.8" x2="235.4" y2="151.3" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="235.4" y1="151.3" x2="228.9" y2="157.8" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="228.9" y1="157.8" x2="222.4" y2="151.3" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="222.4" y1="151.3" x2="228.9" y2="144.8" stroke="#94A3B8" stroke-width="2.2"/>
+<text x="242.9" y="155.3" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">LKH POPMUSIC (k=8)</text>
+<polygon points="463.5,165.7 470.0,172.2 463.5,178.7 457.0,172.2" fill="#FFFFFF" fill-opacity="1.00" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="463.5" y1="165.7" x2="470.0" y2="172.2" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="470.0" y1="172.2" x2="463.5" y2="178.7" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="463.5" y1="178.7" x2="457.0" y2="172.2" stroke="#94A3B8" stroke-width="2.2"/>
+<line x1="457.0" y1="172.2" x2="463.5" y2="165.7" stroke="#94A3B8" stroke-width="2.2"/>
+<text x="449.5" y="176.2" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="end">LKH ALPHA (k=8)</text>
+<polyline points="232.3,561.1 302.7,366.9 347.1,312.9 385.3,287.9 418.3,259.4 447.9,250.7 476.6,250.7 500.0,242.5" fill="none" stroke="#2563EB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="232.3" y1="561.1" x2="302.7" y2="366.9" stroke="#2563EB" stroke-width="3.4"/>
+<line x1="302.7" y1="366.9" x2="347.1" y2="312.9" stroke="#2563EB" stroke-width="3.4"/>
+<line x1="347.1" y1="312.9" x2="385.3" y2="287.9" stroke="#2563EB" stroke-width="3.4"/>
+<line x1="385.3" y1="287.9" x2="418.3" y2="259.4" stroke="#2563EB" stroke-width="3.4"/>
+<line x1="418.3" y1="259.4" x2="447.9" y2="250.7" stroke="#2563EB" stroke-width="3.4"/>
+<line x1="447.9" y1="250.7" x2="476.6" y2="250.7" stroke="#2563EB" stroke-width="3.4"/>
+<line x1="476.6" y1="250.7" x2="500.0" y2="242.5" stroke="#2563EB" stroke-width="3.4"/>
+<circle cx="302.7" cy="366.9" r="4.2" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="347.1" cy="312.9" r="4.2" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="385.3" cy="287.9" r="4.2" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="418.3" cy="259.4" r="4.2" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="447.9" cy="250.7" r="4.2" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="476.6" cy="250.7" r="4.8" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="500.0" cy="242.5" r="4.8" fill="#2563EB" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<line x1="379.3" y1="281.9" x2="341.0" y2="244.3" stroke="#2563EB" stroke-width="1.3"/>
+<text x="336.6" y="241.9" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#2563EB" text-anchor="end">*1-Pass lensGraft (180°→250°)</text>
+<text x="508.0" y="246.5" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#2563EB" text-anchor="start">250°</text>
+<polyline points="476.6,250.7 497.4,221.6 534.8,213.5 588.7,201.3 651.3,180.3 713.9,176.3" fill="none" stroke="#059669" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="476.6" y1="250.7" x2="497.4" y2="221.6" stroke="#059669" stroke-width="3.6"/>
+<line x1="497.4" y1="221.6" x2="534.8" y2="213.5" stroke="#059669" stroke-width="3.6"/>
+<line x1="534.8" y1="213.5" x2="588.7" y2="201.3" stroke="#059669" stroke-width="3.6"/>
+<line x1="588.7" y1="201.3" x2="651.3" y2="180.3" stroke="#059669" stroke-width="3.6"/>
+<line x1="651.3" y1="180.3" x2="713.9" y2="176.3" stroke="#059669" stroke-width="3.6"/>
+<circle cx="497.4" cy="221.6" r="4.6" fill="#059669" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="534.8" cy="213.5" r="4.6" fill="#059669" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="588.7" cy="201.3" r="4.6" fill="#059669" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="651.3" cy="180.3" r="6.5" fill="#059669" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="713.9" cy="176.3" r="4.6" fill="#059669" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="721.9" y="180.3" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857" text-anchor="start">225°</text>
+<line x1="657.3" y1="186.3" x2="693.3" y2="204.3" stroke="#047857" stroke-width="1.4"/>
+<text x="699.3" y="208.3" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857" text-anchor="start">*2-Pass (240°→215°): 10.67 deg, 99.92% (11 miss)</text>
+<line x1="683.7" y1="164.1" x2="708.7" y2="153.1" stroke="#1E3A8A" stroke-width="1.3"/>
+<polygon points="674.7,158.1 677.4,164.5 684.2,165.0 679.0,169.5 680.6,176.2 674.7,172.6 668.9,176.2 670.5,169.5 665.2,165.0 672.1,164.5" fill="#1E3A8A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="674.7" y1="158.1" x2="677.4" y2="164.5" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="677.4" y1="164.5" x2="684.2" y2="165.0" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="684.2" y1="165.0" x2="679.0" y2="169.5" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="679.0" y1="169.5" x2="680.6" y2="176.2" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="680.6" y1="176.2" x2="674.7" y2="172.6" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="674.7" y1="172.6" x2="668.9" y2="176.2" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="668.9" y1="176.2" x2="670.5" y2="169.5" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="670.5" y1="169.5" x2="665.2" y2="165.0" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="665.2" y1="165.0" x2="672.1" y2="164.5" stroke="#FFFFFF" stroke-width="1.4"/>
+<line x1="672.1" y1="164.5" x2="674.7" y2="158.1" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="713.7" y="156.1" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">*3-Tier (Q+Pent+Z): 10.94 deg, 99.94% (8 miss)</text>
+<circle cx="646.1" cy="168.1" r="5.8" fill="#2563EB" fill-opacity="1.00" stroke="#1E3A8A" stroke-width="2.0"/>
+<line x1="640.1" y1="162.1" x2="610.1" y2="144.1" stroke="#1E3A8A" stroke-width="1.2"/>
+<text x="606.1" y="144.1" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A" text-anchor="end">+ lensPrune(≥170°): 10.61 deg, 8 miss</text>
+<rect x="580.0" y="470.0" width="448.0" height="118.0" rx="8" fill="#FFFFFF" fill-opacity="0.96" stroke="#E2E8F0" stroke-width="1.2"/>
+<line x1="596.0" y1="492.0" x2="626.0" y2="492.0" stroke="#2563EB" stroke-width="3.4"/>
+<text x="634.0" y="497.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563EB" text-anchor="start">*1-Pass lensGraft (Blue: 180°→250°, O(n) local)</text>
+<line x1="596.0" y1="516.0" x2="626.0" y2="516.0" stroke="#059669" stroke-width="3.6"/>
+<text x="634.0" y="521.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857" text-anchor="start">*2-Pass lensGraft (Green: 240°→185°..225°, 10 lines)</text>
+<polygon points="611.0,534.5 613.1,539.2 618.1,539.7 614.3,543.1 615.4,548.1 611.0,545.5 606.6,548.1 607.7,543.1 603.9,539.7 608.9,539.2" fill="#1E3A8A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="611.0" y1="534.5" x2="613.1" y2="539.2" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="613.1" y1="539.2" x2="618.1" y2="539.7" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="618.1" y1="539.7" x2="614.3" y2="543.1" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="614.3" y1="543.1" x2="615.4" y2="548.1" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="615.4" y1="548.1" x2="611.0" y2="545.5" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="611.0" y1="545.5" x2="606.6" y2="548.1" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="606.6" y1="548.1" x2="607.7" y2="543.1" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="607.7" y1="543.1" x2="603.9" y2="539.7" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="603.9" y1="539.7" x2="608.9" y2="539.2" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="608.9" y1="539.2" x2="611.0" y2="534.5" stroke="#FFFFFF" stroke-width="1.0"/>
+<text x="634.0" y="547.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A" text-anchor="start">*3-Tier lensGraft (Quad + PentFan + Z-Graft)</text>
+<circle cx="604.0" cy="568.0" r="5.0" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.0"/>
+<text x="616.0" y="573.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="start">Existing geometric</text>
+<polygon points="768.0,562.5 773.5,568.0 768.0,573.5 762.5,568.0" fill="#FFFFFF" fill-opacity="1.00" stroke="#94A3B8" stroke-width="2.0"/>
+<line x1="768.0" y1="562.5" x2="773.5" y2="568.0" stroke="#94A3B8" stroke-width="2.0"/>
+<line x1="773.5" y1="568.0" x2="768.0" y2="573.5" stroke="#94A3B8" stroke-width="2.0"/>
+<line x1="768.0" y1="573.5" x2="762.5" y2="568.0" stroke="#94A3B8" stroke-width="2.0"/>
+<line x1="762.5" y1="568.0" x2="768.0" y2="562.5" stroke="#94A3B8" stroke-width="2.0"/>
+<text x="782.0" y="573.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">Existing solver (O(n²) / POPMUSIC)</text>
+<text x="60.0" y="684.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="start">Note: 5-NN sits below chart at 5.96 deg, 98.24% (248 misses). All 40 TSPLIB maps evaluated apples-to-apples on 14,048 non-duplicate optimal edges.</text>
+</svg>

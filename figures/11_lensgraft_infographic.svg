@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860">
+<rect width="1280" height="860" fill="#F8FAFC"/>
+<rect x="0.0" y="0.0" width="1280.0" height="112.0" fill="#0F172A" fill-opacity="1.00"/>
+<text x="44.0" y="52.0" font-family="Liberation Sans, Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="start">lensGraft: Pure O(n) Asymmetric-Lens Grafting for Euclidean TSP</text>
+<text x="44.0" y="84.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14.5" fill="#94A3B8" text-anchor="start">Relaxing Lawson's 180° Delaunay flip into a 10-line, graph-agnostic 2-pass operator  •  Validated across 190 maps (89,003 optimal edges)</text>
+<rect x="1020.0" y="26.0" width="218.0" height="60.0" rx="10" fill="#059669" fill-opacity="1.00"/>
+<text x="1129.0" y="52.0" font-family="Liberation Sans, Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">99.92% – 99.94%</text>
+<text x="1129.0" y="73.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#D1FAE5" text-anchor="middle">Optimal Recall in O(n)</text>
+<rect x="24.0" y="132.0" width="604.0" height="342.0" rx="12" fill="#FFFFFF" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="24.0" y="132.0" width="604.0" height="40.0" rx="12" fill="#EFF6FF" fill-opacity="1.00"/>
+<rect x="24.0" y="156.0" width="604.0" height="16.0" fill="#EFF6FF" fill-opacity="1.00"/>
+<text x="44.0" y="158.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="start">1. THE GEOMETRIC LAW: ASYMMETRIC EMPTY LENS</text>
+<text x="46.0" y="198.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">Pass 1 (≤ 240°): Flip 'Nearly Delaunay' Quads</text>
+<polygon points="76.0,290.0 169.0,230.0 272.0,290.0 169.0,350.0" fill="#DBEAFE" fill-opacity="0.55" stroke="#64748B" stroke-width="1.6"/>
+<line x1="76.0" y1="290.0" x2="169.0" y2="230.0" stroke="#64748B" stroke-width="1.6"/>
+<line x1="169.0" y1="230.0" x2="272.0" y2="290.0" stroke="#64748B" stroke-width="1.6"/>
+<line x1="272.0" y1="290.0" x2="169.0" y2="350.0" stroke="#64748B" stroke-width="1.6"/>
+<line x1="169.0" y1="350.0" x2="76.0" y2="290.0" stroke="#64748B" stroke-width="1.6"/>
+<line x1="169.0" y1="230.0" x2="169.0" y2="350.0" stroke="#64748B" stroke-width="2.0" stroke-dasharray="5,4"/>
+<line x1="76.0" y1="290.0" x2="272.0" y2="290.0" stroke="#2563EB" stroke-width="3.5"/>
+<circle cx="76.0" cy="290.0" r="5.5" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="62.0" y="295.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">u</text>
+<circle cx="272.0" cy="290.0" r="5.5" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="284.0" y="295.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">v</text>
+<circle cx="169.0" cy="230.0" r="5.5" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="169.0" y="218.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">a</text>
+<circle cx="169.0" cy="350.0" r="5.5" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="169.0" y="368.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">b</text>
+<text x="174.0" y="388.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#2563EB" text-anchor="middle">α + β ≤ 240°  (opposite angles)</text>
+<text x="174.0" y="408.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="middle">(Lawson Delaunay = 180°)</text>
+<line x1="298.0" y1="290.0" x2="336.0" y2="290.0" stroke="#059669" stroke-width="2.5"/>
+<polygon points="342.0,290.0 330.0,283.0 330.0,297.0" fill="#059669" fill-opacity="1.00"/>
+<text x="352.0" y="198.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">Pass 2 (≤ 215°): Auto-Bridges Fans &amp; Zs</text>
+<polygon points="379.0,310.0 444.0,238.0 540.0,240.0 599.0,300.0 472.0,348.0" fill="#D1FAE5" fill-opacity="0.55" stroke="#64748B" stroke-width="1.4"/>
+<line x1="379.0" y1="310.0" x2="444.0" y2="238.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="444.0" y1="238.0" x2="540.0" y2="240.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="540.0" y1="240.0" x2="599.0" y2="300.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="599.0" y1="300.0" x2="472.0" y2="348.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="472.0" y1="348.0" x2="379.0" y2="310.0" stroke="#64748B" stroke-width="1.4"/>
+<line x1="444.0" y1="238.0" x2="472.0" y2="348.0" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,4"/>
+<line x1="472.0" y1="348.0" x2="540.0" y2="240.0" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,4"/>
+<line x1="379.0" y1="310.0" x2="540.0" y2="240.0" stroke="#2563EB" stroke-width="2.5"/>
+<line x1="379.0" y1="310.0" x2="599.0" y2="300.0" stroke="#059669" stroke-width="3.8"/>
+<circle cx="379.0" cy="310.0" r="5.0" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="444.0" cy="238.0" r="5.0" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="472.0" cy="348.0" r="5.0" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="540.0" cy="240.0" r="5.0" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="599.0" cy="300.0" r="5.0" fill="#0F172A" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="367.0" y="314.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">u</text>
+<text x="611.0" y="304.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">v</text>
+<text x="489.0" y="388.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#047857" text-anchor="middle">Same 10-line common-neighbor loop!</text>
+<text x="489.0" y="408.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="middle">Zero Pentagon/Zigzag special cases</text>
+<rect x="42.0" y="426.0" width="568.0" height="34.0" rx="6" fill="#F1F5F9" fill-opacity="1.00"/>
+<text x="326.0" y="448.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Unified principle: max_L(α) + max_R(β) ≤ θ  (tilting asymmetric empty lens)</text>
+<rect x="652.0" y="132.0" width="604.0" height="342.0" rx="12" fill="#FFFFFF" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="652.0" y="132.0" width="604.0" height="40.0" rx="12" fill="#EFF6FF" fill-opacity="1.00"/>
+<rect x="652.0" y="156.0" width="604.0" height="16.0" fill="#EFF6FF" fill-opacity="1.00"/>
+<text x="672.0" y="158.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="start">2. MISSED OPTIMAL EDGES ACROSS 190 MAPS (89,003 EDGES)</text>
+<text x="676.0" y="198.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">40 Official TSPLIB (14,048 edges)</text>
+<text x="676.0" y="229.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="start">Plain Delaunay</text>
+<text x="924.0" y="229.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="end">103 miss (99.27%)</text>
+<rect x="676.0" y="236.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="676.0" y="236.0" width="248.0" height="16.0" rx="4" fill="#64748B" fill-opacity="1.00"/>
+<text x="916.0" y="248.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="end">5.85 deg</text>
+<text x="676.0" y="283.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">*1-Pass lensGraft (240°)</text>
+<text x="924.0" y="283.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#2563EB" text-anchor="end">28 miss (99.80%)</text>
+<rect x="676.0" y="290.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="676.0" y="290.0" width="67.4" height="16.0" rx="4" fill="#2563EB" fill-opacity="1.00"/>
+<text x="749.4" y="302.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">8.66 deg</text>
+<text x="676.0" y="337.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">*2-Pass (240° → 215°)</text>
+<text x="924.0" y="337.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#059669" text-anchor="end">11 miss (99.92%)</text>
+<rect x="676.0" y="344.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="676.0" y="344.0" width="26.5" height="16.0" rx="4" fill="#059669" fill-opacity="1.00"/>
+<text x="708.5" y="356.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">10.67 deg</text>
+<text x="676.0" y="391.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">*3-Tier (Q250+P235+Z235)</text>
+<text x="924.0" y="391.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">8 miss (99.94%)</text>
+<rect x="676.0" y="398.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="676.0" y="398.0" width="19.3" height="16.0" rx="4" fill="#1E3A8A" fill-opacity="1.00"/>
+<text x="701.3" y="410.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">10.94 deg</text>
+<line x1="954.0" y1="190.0" x2="954.0" y2="418.0" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="976.0" y="198.0" font-family="Liberation Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">150 Diverse Maps (74,955 edges)</text>
+<text x="976.0" y="229.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="start">Plain Delaunay</text>
+<text x="1224.0" y="229.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="end">792 miss (98.94%)</text>
+<rect x="976.0" y="236.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="976.0" y="236.0" width="248.0" height="16.0" rx="4" fill="#64748B" fill-opacity="1.00"/>
+<text x="1216.0" y="248.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="end">5.91 deg</text>
+<text x="976.0" y="283.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">*1-Pass lensGraft (240°)</text>
+<text x="1224.0" y="283.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#2563EB" text-anchor="end">148 miss (99.80%)</text>
+<rect x="976.0" y="290.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="976.0" y="290.0" width="46.3" height="16.0" rx="4" fill="#2563EB" fill-opacity="1.00"/>
+<text x="1028.3" y="302.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">8.94 deg</text>
+<text x="976.0" y="337.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">*2-Pass (240° → 215°)</text>
+<text x="1224.0" y="337.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#059669" text-anchor="end">61 miss (99.92%)</text>
+<rect x="976.0" y="344.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="976.0" y="344.0" width="19.1" height="16.0" rx="4" fill="#059669" fill-opacity="1.00"/>
+<text x="1001.1" y="356.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">11.19 deg</text>
+<text x="976.0" y="391.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="start">*3-Tier (Q250+P235+Z235)</text>
+<text x="1224.0" y="391.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">63 miss (99.92%)</text>
+<rect x="976.0" y="398.0" width="248.0" height="16.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="976.0" y="398.0" width="19.7" height="16.0" rx="4" fill="#1E3A8A" fill-opacity="1.00"/>
+<text x="1001.7" y="410.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">11.38 deg</text>
+<rect x="670.0" y="426.0" width="568.0" height="34.0" rx="6" fill="#F1F5F9" fill-opacity="1.00"/>
+<text x="954.0" y="448.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857" text-anchor="middle">10-line 2-Pass rescues 92.3% of non-Delaunay edges—beating explicit 3-Tier on 75k!</text>
+<rect x="24.0" y="498.0" width="604.0" height="342.0" rx="12" fill="#FFFFFF" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="24.0" y="498.0" width="604.0" height="40.0" rx="12" fill="#EFF6FF" fill-opacity="1.00"/>
+<rect x="24.0" y="522.0" width="604.0" height="16.0" fill="#EFF6FF" fill-opacity="1.00"/>
+<text x="44.0" y="524.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="start">3. NATIVE C LKH BENCHMARK: CLUSTERED 10,000 CITIES</text>
+<rect x="44.0" y="554.0" width="181.3" height="68.0" rx="8" fill="#F8FAFC" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="134.7" y="586.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1D4ED8" text-anchor="middle">-3.10% to -4.12%</text>
+<text x="134.7" y="608.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Tour Cost vs Delaunay</text>
+<rect x="235.3" y="554.0" width="181.3" height="68.0" rx="8" fill="#F8FAFC" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="326.0" y="586.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#2563EB" text-anchor="middle">0.08s</text>
+<text x="326.0" y="608.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Native C Build (10k)</text>
+<rect x="426.7" y="554.0" width="181.3" height="68.0" rx="8" fill="#F8FAFC" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="517.3" y="586.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1E3A8A" text-anchor="middle">114× Faster</text>
+<text x="517.3" y="608.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Build vs LKH POPMUSIC</text>
+<text x="46.0" y="648.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="start">clustered_10000 (SUBGRADIENT=NO, MAX_CAND=5, 15s limit) — % vs 5,409,914 baseline</text>
+<text x="46.0" y="680.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#0F172A" text-anchor="start">LKH DELAUNAY (orig)</text>
+<rect x="194.0" y="667.0" width="185.0" height="18.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="194.0" y="667.0" width="175.2" height="18.0" rx="4" fill="#64748B" fill-opacity="1.00"/>
+<text x="387.0" y="680.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#64748B" text-anchor="start">5,409,914 • 0.06s build  (baseline)</text>
+<text x="46.0" y="712.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">*LKH_1pass (≤240°)</text>
+<rect x="194.0" y="699.0" width="185.0" height="18.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="194.0" y="699.0" width="93.6" height="18.0" rx="4" fill="#2563EB" fill-opacity="1.00"/>
+<text x="387.0" y="712.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#2563EB" text-anchor="start">5,242,337 • 0.08s build  (-3.10%)</text>
+<text x="46.0" y="744.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">*LKH_quad (≤250°)</text>
+<rect x="194.0" y="731.0" width="185.0" height="18.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="194.0" y="731.0" width="66.6" height="18.0" rx="4" fill="#1D4ED8" fill-opacity="1.00"/>
+<text x="387.0" y="744.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#1D4ED8" text-anchor="start">5,186,773 • 0.08s build  (-4.12%)</text>
+<text x="46.0" y="776.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#0F172A" text-anchor="start">LKH POPMUSIC</text>
+<rect x="194.0" y="763.0" width="185.0" height="18.0" rx="4" fill="#F1F5F9" fill-opacity="1.00"/>
+<rect x="194.0" y="763.0" width="46.0" height="18.0" rx="4" fill="#94A3B8" fill-opacity="1.00"/>
+<text x="387.0" y="776.0" font-family="Liberation Sans, Arial, sans-serif" font-size="10.8" fill="#475569" text-anchor="start">5,144,570 • 9.10s build  (-4.90%, 114× slower)</text>
+<rect x="42.0" y="794.0" width="568.0" height="32.0" rx="6" fill="#F1F5F9" fill-opacity="1.00"/>
+<text x="326.0" y="815.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="middle">Native C build times at n=25,000:  1-Pass = 0.10s  •  2-Pass = 0.23s  •  POPMUSIC = 9.91s</text>
+<rect x="652.0" y="498.0" width="604.0" height="342.0" rx="12" fill="#FFFFFF" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="652.0" y="498.0" width="604.0" height="40.0" rx="12" fill="#EFF6FF" fill-opacity="1.00"/>
+<rect x="652.0" y="522.0" width="604.0" height="16.0" fill="#EFF6FF" fill-opacity="1.00"/>
+<text x="672.0" y="524.0" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="start">4. WHERE LOCAL GEOMETRY STOPS (THE 8 REMAINING TSPLIB MISSES)</text>
+<rect x="676.0" y="562.0" width="417.0" height="34.0" rx="6" fill="#1E3A8A" fill-opacity="1.00"/>
+<rect x="1096.0" y="562.0" width="66.5" height="34.0" rx="4" fill="#2563EB" fill-opacity="1.00"/>
+<rect x="1165.5" y="562.0" width="66.5" height="34.0" rx="4" fill="#64748B" fill-opacity="1.00"/>
+<text x="884.5" y="584.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">75% (6/8): 6–10-Crossing PCB Corridor Skips</text>
+<text x="1127.8" y="584.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="1197.2" y="584.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="1127.8" y="614.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" fill="#2563EB" text-anchor="middle">HexFan</text>
+<text x="1197.2" y="614.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Z &gt;235°</text>
+<rect x="676.0" y="630.0" width="556.0" height="148.0" rx="8" fill="#F8FAFC" fill-opacity="1.00" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="692.0" y="652.0" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Anatomy of a PCB Corridor Skip (e.g. pr299, pcb1173, pr2392):</text>
+<line x1="936.0" y1="672.0" x2="774.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="936.0" y1="672.0" x2="828.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="936.0" y1="672.0" x2="882.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="936.0" y1="672.0" x2="936.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="936.0" y1="672.0" x2="990.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="936.0" y1="672.0" x2="1044.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="936.0" y1="672.0" x2="1098.0" y2="734.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="720.0" y1="718.0" x2="1152.0" y2="718.0" stroke="#D97706" stroke-width="3.2"/>
+<circle cx="936.0" cy="672.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="774.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="828.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="882.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="936.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="990.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="1044.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="1098.0" cy="734.0" r="4.5" fill="#64748B" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="720.0" cy="718.0" r="6.0" fill="#D97706" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<circle cx="1152.0" cy="718.0" r="6.0" fill="#D97706" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="948.0" y="676.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="start">Wide-open side: 56°–82°</text>
+<text x="936.0" y="758.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Collinear PCB pin row (6–10 Delaunay crossings, 149°–163°)</text>
+<rect x="670.0" y="794.0" width="568.0" height="32.0" rx="6" fill="#F1F5F9" fill-opacity="1.00"/>
+<text x="954.0" y="815.0" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Even at 10 crossings, max_L + max_R ≤ 245° — local geometry stops only at 6+ crossings.</text>
+</svg>

@@ -1,0 +1,466 @@
+{
+  "eil51": {
+    "name": "eil51",
+    "n": 51,
+    "total_possible_edges": 1275,
+    "delaunay": {
+      "edges": 140,
+      "missed": 0,
+      "ms": 1.15
+    },
+    "delkin_240": {
+      "edges": 196,
+      "missed": 0,
+      "ms": 1.65
+    },
+    "adq": {
+      "edges": 239,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 240,
+      "missed": 0,
+      "ms": 5.12
+    },
+    "o2d": {
+      "edges": 243,
+      "missed": 0,
+      "ms": 6.96
+    }
+  },
+  "berlin52": {
+    "name": "berlin52",
+    "n": 52,
+    "total_possible_edges": 1326,
+    "delaunay": {
+      "edges": 145,
+      "missed": 0,
+      "ms": 1.16
+    },
+    "delkin_240": {
+      "edges": 206,
+      "missed": 0,
+      "ms": 1.64
+    },
+    "adq": {
+      "edges": 246,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 254,
+      "missed": 0,
+      "ms": 5.81
+    },
+    "o2d": {
+      "edges": 260,
+      "missed": 0,
+      "ms": 7.64
+    }
+  },
+  "st70": {
+    "name": "st70",
+    "n": 70,
+    "total_possible_edges": 2415,
+    "delaunay": {
+      "edges": 197,
+      "missed": 2,
+      "ms": 1.82
+    },
+    "delkin_240": {
+      "edges": 287,
+      "missed": 0,
+      "ms": 2.5
+    },
+    "adq": {
+      "edges": 332,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 345,
+      "missed": 0,
+      "ms": 10.55
+    },
+    "o2d": {
+      "edges": 344,
+      "missed": 0,
+      "ms": 13.95
+    }
+  },
+  "eil76": {
+    "name": "eil76",
+    "n": 76,
+    "total_possible_edges": 2850,
+    "delaunay": {
+      "edges": 215,
+      "missed": 0,
+      "ms": 2.38
+    },
+    "delkin_240": {
+      "edges": 306,
+      "missed": 0,
+      "ms": 3.09
+    },
+    "adq": {
+      "edges": 374,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 372,
+      "missed": 0,
+      "ms": 11.99
+    },
+    "o2d": {
+      "edges": 376,
+      "missed": 0,
+      "ms": 16.39
+    }
+  },
+  "pr76": {
+    "name": "pr76",
+    "n": 76,
+    "total_possible_edges": 2850,
+    "delaunay": {
+      "edges": 218,
+      "missed": 2,
+      "ms": 2.17
+    },
+    "delkin_240": {
+      "edges": 313,
+      "missed": 1,
+      "ms": 2.87
+    },
+    "adq": {
+      "edges": 357,
+      "missed": 1
+    },
+    "delkin_pm": {
+      "edges": 395,
+      "missed": 0,
+      "ms": 13.26
+    },
+    "o2d": {
+      "edges": 388,
+      "missed": 0,
+      "ms": 17.61
+    }
+  },
+  "kroA100": {
+    "name": "kroA100",
+    "n": 100,
+    "total_possible_edges": 4950,
+    "delaunay": {
+      "edges": 285,
+      "missed": 1,
+      "ms": 3.23
+    },
+    "delkin_240": {
+      "edges": 413,
+      "missed": 0,
+      "ms": 4.22
+    },
+    "adq": {
+      "edges": 486,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 515,
+      "missed": 0,
+      "ms": 22.53
+    },
+    "o2d": {
+      "edges": 514,
+      "missed": 1,
+      "ms": 31.05
+    }
+  },
+  "kroC100": {
+    "name": "kroC100",
+    "n": 100,
+    "total_possible_edges": 4950,
+    "delaunay": {
+      "edges": 286,
+      "missed": 0,
+      "ms": 3.25
+    },
+    "delkin_240": {
+      "edges": 424,
+      "missed": 0,
+      "ms": 4.16
+    },
+    "adq": {
+      "edges": 487,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 522,
+      "missed": 0,
+      "ms": 22.68
+    },
+    "o2d": {
+      "edges": 512,
+      "missed": 0,
+      "ms": 31.28
+    }
+  },
+  "kroD100": {
+    "name": "kroD100",
+    "n": 100,
+    "total_possible_edges": 4950,
+    "delaunay": {
+      "edges": 283,
+      "missed": 1,
+      "ms": 3.32
+    },
+    "delkin_240": {
+      "edges": 406,
+      "missed": 0,
+      "ms": 4.22
+    },
+    "adq": {
+      "edges": 475,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 514,
+      "missed": 0,
+      "ms": 22.84
+    },
+    "o2d": {
+      "edges": 514,
+      "missed": 1,
+      "ms": 31.07
+    }
+  },
+  "rd100": {
+    "name": "rd100",
+    "n": 100,
+    "total_possible_edges": 4950,
+    "delaunay": {
+      "edges": 285,
+      "missed": 1,
+      "ms": 3.6
+    },
+    "delkin_240": {
+      "edges": 413,
+      "missed": 1,
+      "ms": 4.6
+    },
+    "adq": {
+      "edges": 492,
+      "missed": 1
+    },
+    "delkin_pm": {
+      "edges": 508,
+      "missed": 0,
+      "ms": 21.78
+    },
+    "o2d": {
+      "edges": 507,
+      "missed": 0,
+      "ms": 30.53
+    }
+  },
+  "eil101": {
+    "name": "eil101",
+    "n": 101,
+    "total_possible_edges": 5050,
+    "delaunay": {
+      "edges": 290,
+      "missed": 2,
+      "ms": 3.33
+    },
+    "delkin_240": {
+      "edges": 414,
+      "missed": 0,
+      "ms": 4.34
+    },
+    "adq": {
+      "edges": 518,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 510,
+      "missed": 0,
+      "ms": 21.21
+    },
+    "o2d": {
+      "edges": 521,
+      "missed": 0,
+      "ms": 30.99
+    }
+  },
+  "lin105": {
+    "name": "lin105",
+    "n": 105,
+    "total_possible_edges": 5460,
+    "delaunay": {
+      "edges": 292,
+      "missed": 2,
+      "ms": 3.77
+    },
+    "delkin_240": {
+      "edges": 427,
+      "missed": 2,
+      "ms": 4.68
+    },
+    "adq": {
+      "edges": 484,
+      "missed": 2
+    },
+    "delkin_pm": {
+      "edges": 544,
+      "missed": 2,
+      "ms": 25.29
+    },
+    "o2d": {
+      "edges": 528,
+      "missed": 2,
+      "ms": 33.25
+    }
+  },
+  "ch130": {
+    "name": "ch130",
+    "n": 130,
+    "total_possible_edges": 8385,
+    "delaunay": {
+      "edges": 376,
+      "missed": 2,
+      "ms": 5.26
+    },
+    "delkin_240": {
+      "edges": 567,
+      "missed": 1,
+      "ms": 6.53
+    },
+    "adq": {
+      "edges": 644,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 690,
+      "missed": 1,
+      "ms": 38.51
+    },
+    "o2d": {
+      "edges": 678,
+      "missed": 0,
+      "ms": 53.45
+    }
+  },
+  "ch150": {
+    "name": "ch150",
+    "n": 150,
+    "total_possible_edges": 11175,
+    "delaunay": {
+      "edges": 431,
+      "missed": 0,
+      "ms": 6.55
+    },
+    "delkin_240": {
+      "edges": 650,
+      "missed": 0,
+      "ms": 8.1
+    },
+    "adq": {
+      "edges": 749,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 792,
+      "missed": 0,
+      "ms": 50.95
+    },
+    "o2d": {
+      "edges": 769,
+      "missed": 0,
+      "ms": 72.34
+    }
+  },
+  "tsp225": {
+    "name": "tsp225",
+    "n": 225,
+    "total_possible_edges": 25200,
+    "delaunay": {
+      "edges": 622,
+      "missed": 0,
+      "ms": 13.79
+    },
+    "delkin_240": {
+      "edges": 896,
+      "missed": 0,
+      "ms": 15.94
+    },
+    "adq": {
+      "edges": 1087,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 1139,
+      "missed": 0,
+      "ms": 97.45
+    },
+    "o2d": {
+      "edges": 1134,
+      "missed": 0,
+      "ms": 144.94
+    }
+  },
+  "a280": {
+    "name": "a280",
+    "n": 280,
+    "total_possible_edges": 39060,
+    "delaunay": {
+      "edges": 790,
+      "missed": 2,
+      "ms": 23.86
+    },
+    "delkin_240": {
+      "edges": 1137,
+      "missed": 2,
+      "ms": 27.31
+    },
+    "adq": {
+      "edges": 1303,
+      "missed": 2
+    },
+    "delkin_pm": {
+      "edges": 1477,
+      "missed": 2,
+      "ms": 206.22
+    },
+    "o2d": {
+      "edges": 1433,
+      "missed": 2,
+      "ms": 268.27
+    }
+  },
+  "pcb442": {
+    "name": "pcb442",
+    "n": 442,
+    "total_possible_edges": 97461,
+    "delaunay": {
+      "edges": 1285,
+      "missed": 3,
+      "ms": 52.88
+    },
+    "delkin_240": {
+      "edges": 1821,
+      "missed": 0,
+      "ms": 57.77
+    },
+    "adq": {
+      "edges": 2144,
+      "missed": 0
+    },
+    "delkin_pm": {
+      "edges": 2460,
+      "missed": 0,
+      "ms": 625.22
+    },
+    "o2d": {
+      "edges": 2369,
+      "missed": 0,
+      "ms": 802.14
+    }
+  }
+}
