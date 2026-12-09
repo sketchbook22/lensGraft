@@ -48,8 +48,8 @@ Let $T$ be the 3D Delaunay tetrahedralization of $P \subset \mathbb{R}^3$. Two a
 - **150 Diverse Synthetic Maps (`74,955` edges across 5 regimes):** `11.19` deg, **`61` misses (`99.919%`, 92.3% of non-Delaunay edges rescued)**—beating explicit 3-tier special cases (`11.38` deg, `63` misses).
 - **Native C Build Times on `n = 10,000` (explicitly labeled by implementation & regime):**
   - Standalone C (`-O3`, Walk-BFS Delaunay + sparse adjacency lists, PCB): `2D Delaunay` **`6.3 ms`**, `2-Pass lensGraft` **`38.3 ms`**.
-  - Inside LKH-2.0.10 (`CreateDelaunayCandidateSet.c`, including `AddCandidate` overhead): `LKH DELAUNAY` `60 ms` (`0.06s`), `LKH_1pass (≤ 240°)` / `LKH_quad (≤ 250°)` **`80 ms`** (`0.08s`), `LKH_2pass (240° → 215°)` **`120 ms`** (`0.12s`).
-  - Solver-based baselines inside LKH-2.0.10 (`n = 10,000`): `LKH POPMUSIC` **`8,870 ms`** (Uniform) / **`9,100 ms`** (Clustered); `LKH ALPHA` **`~115,000 ms`** ($O(n^2)$).
+  - Inside LKH-2.0.9 (`CreateDelaunayCandidateSet.c`, including `AddCandidate` overhead): `LKH DELAUNAY` `60 ms` (`0.06s`), `LKH_1pass (≤ 240°)` / `LKH_quad (≤ 250°)` **`80 ms`** (`0.08s`), `LKH_2pass (240° → 215°)` **`120 ms`** (`0.12s`).
+  - Solver-based baselines inside LKH-2.0.9 (`n = 10,000`): `LKH POPMUSIC` **`8,870 ms`** (Uniform) / **`9,100 ms`** (Clustered); `LKH ALPHA` **`~115,000 ms`** ($O(n^2)$).
 - **LKH-2.0.9 Tour Quality (Multi-Seed Validation):** See §4.2 below—under multi-seed `SUBGRADIENT = YES` and `DELAUNAY + 4 QUADRANT`, stock LKH already matches or outperforms unranked 2D `lensGraft` under `MAX_CANDIDATES = 5` (retracting an earlier single-seed `SUBGRADIENT = NO` observation).
 - **Ranking-Inversion Fix (offline 1-tree $\alpha$-ranking study from `n = 8` minimal gadgets):** On `MAX_CANDIDATES = 5`, `~30%` of decoys crowding out true inter-cluster Delaunay bridges were short grafted intra-cluster chords. Scaling non-Delaunay edges by `1.25α + 0.05d` (where $\alpha$ is 1-tree alpha and $d$ is edge length, plus $1/\sqrt{d}$ normalization) reduced dropped optimal edges by **`-22%` to `-25%`** on 19 TSPLIB (`32 → 24–25`) and **`-44%`** on 200 2-cluster maps (`34 → 19`).
 
@@ -95,7 +95,7 @@ To avoid overclaiming prior to external review, we ran three strict follow-up va
 ---
 
 ## 5. Artifacts & Figures
-- **Permanent LKH-2.0.10 C Patch:** [`lkh_patch/lensgraft_lkh_patch.h`](lkh_patch/lensgraft_lkh_patch.h) *(compile-checked with `-Wall -Wextra`, zero warnings)*
+- **Permanent LKH-2.0.9 C Patch:** [`lkh_patch/lensgraft_lkh_patch.h`](lkh_patch/lensgraft_lkh_patch.h) *(compile-checked with `-Wall -Wextra`, zero warnings)*
 - **Figures (`figures/`):**
   - `10_lensgraft_40tsplib_pareto.{png,svg}` — 40-TSPLIB 2D Pareto frontier
   - `11_lensgraft_infographic.{png,svg}` — 2D `lensGraft` 4-panel overview & LKH C patch

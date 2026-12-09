@@ -4,9 +4,7 @@
  * Implements:
  *   1. lg_run_pass(theta_deg, deg_cap)
  *        Triangulation-free common-neighbor lensGraft pass (1-pass <= 240 deg, 2-pass <= 215 deg).
- *   2. lg_run_yaocone_2hop(del_deg, del_adj, gap_deg, short_mult, deg_cap)
- *        Zero-k-d-tree 2-hop graph-local YaoConeGraft for PCB corridor / max-recall mode.
- *   3. lg_apply_post_ascent_penalty(del_deg, del_adj, alpha_scale, dist_weight)
+ *   2. lg_apply_post_ascent_penalty(del_deg, del_adj, alpha_scale, dist_weight)
  *        Optional post-Ascent ranking penalty (1.25 * alpha + 0.05 * cost) for non-Delaunay
  *        grafted edges, intended to be called AFTER 1-tree alpha computation in CreateCandidateSet.c
  *        and BEFORE OrderCandidateSet().
@@ -15,12 +13,12 @@
  *   1. Add `#include "lensgraft_lkh_patch.h"` right after `#include "Delaunay.h"`.
  *   2. Right after `free_memory();` (when Level == 0, after Delaunay partitions merge):
  *        if (Level == 0) {
- *            lg_enhance_delaunay(1, 0); // passes: 1 or 2; enable_yao: 0 or 1
+ *            lg_enhance_delaunay(2); // passes: 1 (<=240 deg) or 2 (240->215 deg)
  *        }
  *
  * Notes:
  *   - Guarded to planar 2D Euclidean-like metrics (EUC_2D, CEIL_2D, ATT; not GEO/GEOM/ATSP).
- *   - Complexity: O(n * d^3) for lg_run_pass and O(n * d^2) for lg_run_yaocone_2hop with degree
+ *   - Complexity: O(n * d^3) for lg_run_pass with degree
  *     cap d <= 40 (i.e., O(n) for fixed d), zero spatial index / k-d tree.
  */
 #ifndef LENSGRAFT_LKH_PATCH_H
@@ -192,134 +190,6 @@ static int lg_run_pass(double theta_deg, int deg_cap) {
     return n_add;
 }
 
-/* Zero-k-d-tree 2-hop graph-local YaoConeGraft on empty Delaunay wedges >= gap_deg.
- * Complexity: O(n * d^2) with deg_cap d, dynamically sized 2-hop buffer (zero truncation). */
-static int lg_run_yaocone_2hop(const int *del_deg, int *const *del_adj,
-                               double gap_deg, double short_mult, int deg_cap) {
-    int n = Dimension;
-    int *deg = NULL, **adj = NULL;
-    lg_snapshot_graph(n, &deg, &adj);
-    if (!deg || !adj) return 0;
-
-    int *mark = (int *) calloc((size_t)(n + 1), sizeof(int));
-    int *pool = (int *) malloc((size_t)(n + 1) * sizeof(int));
-    double *angs = (double *) malloc((size_t)(deg_cap + 1) * sizeof(double));
-    double *wa = (double *) malloc((size_t)(deg_cap + 1) * sizeof(double));
-    double *wg = (double *) malloc((size_t)(deg_cap + 1) * sizeof(double));
-    int cap = n * 2 + 1024, n_add = 0;
-    lg_pair *adds = (lg_pair *) malloc((size_t) cap * sizeof(lg_pair));
-    if (!mark || !pool || !angs || !wa || !wg || !adds) {
-        lg_free_snapshot(n, deg, adj);
-        free(mark); free(pool); free(angs); free(wa); free(wg); free(adds);
-        return 0;
-    }
-
-    int stamp = 0, u;
-    double gap_rad = gap_deg * (LG_PI / 180.0);
-
-    for (u = 1; u <= n; u++) {
-        int dd = del_deg[u];
-        if (dd == 0 || dd > deg_cap || deg[u] > deg_cap) continue;
-        const Node *pu = &NodeSet[u];
-
-        double dmin = DBL_MAX;
-        int k;
-        for (k = 0; k < dd; k++) {
-            const Node *pw = &NodeSet[del_adj[u][k]];
-            double d = hypot(pw->X - pu->X, pw->Y - pu->Y);
-            if (d > 0.0 && d < dmin) dmin = d;
-        }
-        if (dmin == DBL_MAX) continue;
-
-        int na = 0;
-        for (k = 0; k < dd; k++) {
-            const Node *pw = &NodeSet[del_adj[u][k]];
-            double d = hypot(pw->X - pu->X, pw->Y - pu->Y);
-            if (d <= 0.0 || d > short_mult * dmin) continue;
-            double a = atan2(pw->Y - pu->Y, pw->X - pu->X);
-            if (a < 0.0) a += 2.0 * LG_PI;
-            angs[na++] = a;
-        }
-        if (na == 0) continue;
-        qsort(angs, (size_t) na, sizeof(double), lg_cmp_dbl);
-
-        int nw = 0;
-        if (na == 1) {
-            wa[0] = angs[0]; wg[0] = 2.0 * LG_PI; nw = 1;
-        } else {
-            for (k = 0; k < na; k++) {
-                /* Safe wrap-around: never wraps collinear 0.0-gap ties to 2*PI! */
-                double g = (k + 1 < na) ? (angs[k + 1] - angs[k])
-                                        : (angs[0] + 2.0 * LG_PI - angs[k]);
-                if (g >= gap_rad) { wa[nw] = angs[k]; wg[nw] = g; nw++; }
-            }
-        }
-        if (nw == 0) continue;
-
-        /* Collect all 2-hop neighbors of u in current graph not already adjacent to u */
-        stamp++;
-        mark[u] = stamp;
-        for (k = 0; k < deg[u]; k++) mark[adj[u][k]] = stamp;
-        int np = 0;
-        for (k = 0; k < deg[u]; k++) {
-            int x = adj[u][k];
-            if (deg[x] > deg_cap) continue;
-            int j;
-            for (j = 0; j < deg[x]; j++) {
-                int y = adj[x][j];
-                if (mark[y] != stamp) {
-                    mark[y] = stamp;
-                    pool[np++] = y;
-                }
-            }
-        }
-
-        int wi;
-        for (wi = 0; wi < nw; wi++) {
-            double a1 = wa[wi], g = wg[wi], best_d2 = DBL_MAX;
-            int best_v = -1, pi;
-            for (pi = 0; pi < np; pi++) {
-                int v = pool[pi];
-                const Node *pv = &NodeSet[v];
-                double dx = pv->X - pu->X, dy = pv->Y - pu->Y;
-                double d2 = dx * dx + dy * dy;
-                if (d2 >= best_d2 || d2 <= 0.0) continue;
-                double a = atan2(dy, dx);
-                if (a < 0.0) a += 2.0 * LG_PI;
-                double diff = a - a1;
-                if (diff < 0.0) diff += 2.0 * LG_PI;
-                if (diff > 1e-6 && diff < g - 1e-6) {
-                    best_d2 = d2;
-                    best_v = v;
-                }
-            }
-            if (best_v > 0) {
-                if (n_add >= cap) {
-                    int ncap = cap * 2;
-                    lg_pair *tmp = (lg_pair *) realloc(adds, (size_t) ncap * sizeof(lg_pair));
-                    if (!tmp) break;
-                    adds = tmp; cap = ncap;
-                }
-                adds[n_add].u = u;
-                adds[n_add].v = best_v;
-                n_add++;
-            }
-        }
-    }
-
-    int i;
-    for (i = 0; i < n_add; i++) {
-        Node *From = &NodeSet[adds[i].u];
-        Node *To = &NodeSet[adds[i].v];
-        int d = D(From, To);
-        AddCandidate(From, To, d, 1);
-        AddCandidate(To, From, d, 1);
-    }
-
-    lg_free_snapshot(n, deg, adj);
-    free(mark); free(pool); free(angs); free(wa); free(wg); free(adds);
-    return n_add;
-}
 
 /*
  * Optional post-Ascent ranking penalty for non-Delaunay grafted edges.
@@ -345,25 +215,16 @@ static void lg_apply_post_ascent_penalty(const int *del_deg, int *const *del_adj
 
 /*
  * Main entry point called right after Delaunay construction in CreateDelaunayCandidateSet.c:
- *   passes:     1 = 1-pass (<=240 deg), 2 = 2-pass (240->215 deg)
- *   enable_yao: 1 = append 2-hop local YaoConeGraft (>=110 deg, short3x) for PCB/max-recall
+ *   passes: 1 = 1-pass (<=240 deg), 2 = 2-pass (240->215 deg)
  *
  * Caller should guard on planar 2D metrics in LKH:
  *   if (Level == 0 && ProblemType != ATSP &&
  *       (WeightType == EUC_2D || WeightType == CEIL_2D || WeightType == ATT))
- *       lg_enhance_delaunay(1, 0);
+ *       lg_enhance_delaunay(2);
  */
-static void lg_enhance_delaunay(int passes, int enable_yao) {
-    int n = Dimension;
-    int *del_deg = NULL, **del_adj = NULL;
-    if (enable_yao) lg_snapshot_graph(n, &del_deg, &del_adj);
-
+static void lg_enhance_delaunay(int passes) {
     if (passes >= 1) lg_run_pass(240.0, 40);
     if (passes >= 2) lg_run_pass(215.0, 40);
-    if (enable_yao && del_deg && del_adj) {
-        lg_run_yaocone_2hop(del_deg, del_adj, 110.0, 3.0, 40);
-        lg_free_snapshot(n, del_deg, del_adj);
-    }
 }
 
 #endif /* LENSGRAFT_LKH_PATCH_H */

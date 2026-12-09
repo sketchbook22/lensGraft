@@ -5,7 +5,10 @@ type: software
 authors:
   - family-names: "Davis"
     given-names: "Brian"
+version: "1.0.0"
+date-released: "2026-12-08"
 doi: 10.5281/zenodo.24992310
+repository-code: "https://github.com/sketchbook22/lensGraft"
 license: MIT
 keywords:
   - computational-geometry
