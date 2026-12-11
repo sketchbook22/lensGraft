@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  .title { font: bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+  .sub { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4b5563; }
+  .panel { font: bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937; }
+  .lbl { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
+  .val { font: bold 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+</style>
+<text x="28" y="32" class="title">Real-World 3D Point Clouds (Full Un-Subsampled Stanford Meshes &amp; RCSB PDB Proteins)</text>
+<text x="28" y="50" class="sub">Ground-truth recall: .ply mesh face edges (Bunny 35.9k, Dragon 437.6k) &amp; sequential C-alpha backbone edges (PDB) | 1-thread</text>
+<rect x="35" y="75" width="480" height="340" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="51" y="99" class="panel">Ground-Truth Edge Recall (%) — Scale from 95% to 100%</text>
+<rect x="77" y="209" width="24" height="136" rx="3" fill="#94a3b8"/>
+<text x="89.0" y="205" text-anchor="middle" class="val">98.59</text>
+<rect x="105" y="181" width="24" height="164" rx="3" fill="#60a5fa"/>
+<text x="117.0" y="177" text-anchor="middle" class="val">99.34</text>
+<rect x="133" y="168" width="24" height="177" rx="3" fill="#2563eb"/>
+<text x="145.0" y="164" text-anchor="middle" class="val">99.68</text>
+<rect x="161" y="156" width="24" height="189" rx="3" fill="#f59e0b"/>
+<text x="173.0" y="152" text-anchor="middle" class="val">100.00</text>
+<text x="131" y="363" text-anchor="middle" class="lbl">bun_zipper</text>
+<text x="131" y="378" text-anchor="middle" class="sub">n=35,947</text>
+<rect x="225" y="311" width="24" height="34" rx="3" fill="#94a3b8"/>
+<text x="237.0" y="307" text-anchor="middle" class="val">95.92</text>
+<rect x="253" y="229" width="24" height="116" rx="3" fill="#60a5fa"/>
+<text x="265.0" y="225" text-anchor="middle" class="val">98.05</text>
+<rect x="281" y="197" width="24" height="148" rx="3" fill="#2563eb"/>
+<text x="293.0" y="193" text-anchor="middle" class="val">98.91</text>
+<rect x="309" y="164" width="24" height="181" rx="3" fill="#f59e0b"/>
+<text x="321.0" y="160" text-anchor="middle" class="val">99.78</text>
+<text x="279" y="363" text-anchor="middle" class="lbl">dragon_vrip</text>
+<text x="279" y="378" text-anchor="middle" class="sub">n=437,645</text>
+<rect x="373" y="171" width="24" height="174" rx="3" fill="#94a3b8"/>
+<text x="385.0" y="167" text-anchor="middle" class="val">99.59</text>
+<rect x="401" y="163" width="24" height="182" rx="3" fill="#60a5fa"/>
+<text x="413.0" y="159" text-anchor="middle" class="val">99.79</text>
+<rect x="429" y="163" width="24" height="182" rx="3" fill="#2563eb"/>
+<text x="441.0" y="159" text-anchor="middle" class="val">99.79</text>
+<rect x="457" y="175" width="24" height="170" rx="3" fill="#f59e0b"/>
+<text x="469.0" y="171" text-anchor="middle" class="val">99.48</text>
+<text x="427" y="363" text-anchor="middle" class="lbl">6VXX</text>
+<text x="427" y="378" text-anchor="middle" class="sub">n=2,916</text>
+<line x1="59" y1="345" x2="491" y2="345" stroke="#cbd5e1"/>
+<rect x="535" y="75" width="475" height="340" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="551" y="99" class="panel">Average Vertex Degree (All 6 Real 3D Datasets)</text>
+<text x="549" y="139" class="lbl">bun_zipper</text>
+<rect x="650" y="123" width="234.5" height="12" rx="2" fill="#2563eb"/>
+<rect x="650" y="123" width="190.7" height="12" rx="2" fill="#60a5fa"/>
+<rect x="650" y="123" width="145.3" height="12" rx="2" fill="#94a3b8"/>
+<text x="889.5" y="133" class="val">25.5</text>
+<rect x="650" y="138" width="239.9" height="12" rx="2" fill="#f59e0b"/>
+<text x="894.9" y="148" class="val">26.1</text>
+<text x="549" y="181" class="lbl">dragon_vrip</text>
+<rect x="650" y="165" width="258.0" height="12" rx="2" fill="#2563eb"/>
+<rect x="650" y="165" width="201.7" height="12" rx="2" fill="#60a5fa"/>
+<rect x="650" y="165" width="150.7" height="12" rx="2" fill="#94a3b8"/>
+<text x="913.0" y="175" class="val">28.0</text>
+<rect x="650" y="180" width="285.0" height="12" rx="2" fill="#f59e0b"/>
+<text x="940.0" y="190" class="val">31.0</text>
+<text x="549" y="223" class="lbl">1CRN</text>
+<rect x="650" y="207" width="119.2" height="12" rx="2" fill="#2563eb"/>
+<rect x="650" y="207" width="117.6" height="12" rx="2" fill="#60a5fa"/>
+<rect x="650" y="207" width="104.4" height="12" rx="2" fill="#94a3b8"/>
+<text x="774.2" y="217" class="val">13.0</text>
+<rect x="650" y="222" width="141.2" height="12" rx="2" fill="#f59e0b"/>
+<text x="796.2" y="232" class="val">15.3</text>
+<text x="549" y="265" class="lbl">1GFL</text>
+<rect x="650" y="249" width="177.6" height="12" rx="2" fill="#2563eb"/>
+<rect x="650" y="249" width="170.7" height="12" rx="2" fill="#60a5fa"/>
+<rect x="650" y="249" width="135.7" height="12" rx="2" fill="#94a3b8"/>
+<text x="832.6" y="259" class="val">19.3</text>
+<rect x="650" y="264" width="198.7" height="12" rx="2" fill="#f59e0b"/>
+<text x="853.7" y="274" class="val">21.6</text>
+<text x="549" y="307" class="lbl">4HHB</text>
+<rect x="650" y="291" width="171.0" height="12" rx="2" fill="#2563eb"/>
+<rect x="650" y="291" width="166.9" height="12" rx="2" fill="#60a5fa"/>
+<rect x="650" y="291" width="132.8" height="12" rx="2" fill="#94a3b8"/>
+<text x="826.0" y="301" class="val">18.6</text>
+<rect x="650" y="306" width="199.1" height="12" rx="2" fill="#f59e0b"/>
+<text x="854.1" y="316" class="val">21.6</text>
+<text x="549" y="349" class="lbl">6VXX</text>
+<rect x="650" y="333" width="191.8" height="12" rx="2" fill="#2563eb"/>
+<rect x="650" y="333" width="183.5" height="12" rx="2" fill="#60a5fa"/>
+<rect x="650" y="333" width="141.0" height="12" rx="2" fill="#94a3b8"/>
+<text x="846.8" y="343" class="val">20.8</text>
+<rect x="650" y="348" width="220.0" height="12" rx="2" fill="#f59e0b"/>
+<text x="875.0" y="358" class="val">23.9</text>
+<rect x="553" y="388" width="11" height="11" rx="2" fill="#94a3b8"/>
+<text x="568" y="397" class="lbl">3D DT</text>
+<rect x="663" y="388" width="11" height="11" rx="2" fill="#60a5fa"/>
+<text x="678" y="397" class="lbl">LG 1-Pass</text>
+<rect x="773" y="388" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="788" y="397" class="lbl">LG 2-Pass</text>
+<rect x="883" y="388" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="898" y="397" class="lbl">Matched k-NN</text>
+</svg>

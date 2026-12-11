@@ -32,6 +32,7 @@ Starting from a 3D Delaunay tetrahedralization $T$, two adjacent tetrahedra $(a,
 | **3D Exact Certified Optima (`148` maps, `5,180` exact edges)** | `3D Delaunay`: 15 misses (`99.71%`)<br>`3D Octant 2-NN`: 6 misses (`99.88%`) | **`0 / 5,180` misses (`100.000%`, `13.00–14.12` deg)** | Certified via exact 1-tree Branch-and-Bound |
 | **3D 3-Regime Sweep (`40,000` edges: Uniform/Clustered/Surface)** | `3D 12-NN`: 296 misses (`99.26%`)<br>`3D Octant 2-NN`: 79 misses (`99.80%`) | **`11` misses (`99.973%`, `13.57` deg)** at `100°→85°`<br>**`3` misses (`99.993%`, `16.34` deg)** at `105°→95°` | `27×–72×` fewer misses than `k-NN`; `7.2×` fewer than `Octant 2-NN` |
 | **3D Native C Speed (`n = 10,000`, Clustered)** | `3D k-d Octant 2-NN`: `105.9 ms` (`22.26` deg) | **`100.3 ms` (`20.32` deg)** (1-Pass)<br>**`296.7 ms` (`21.41` deg)** (2-Pass) | Faster & sparser than `3D k-d Octant 2-NN` |
+| **Real 3D Meshes & Proteins (un-subsampled)** | `DT3D`: Bunny `98.59%`, Dragon `95.92%`, `6VXX` `99.59%`<br>`Matched 21-NN` (`6VXX`): `99.49%` (`23.9` deg) | **Bunny `99.68%` (`35.9k` pts), Dragon `98.91%` (`437.6k` pts), `6VXX` `99.79%` (`19.9–20.8` deg)** | Ground-truth `.ply` mesh face edges & PDB $C_\alpha$ backbones (`16–18` SVG charts) |
 | **Exact MWT (`200` maps, `6,394` exact edges)** | `Plain Delaunay`: 384 misses (`93.99%`) | **`14` misses (`99.781%`)** | `lensGraft Greedy` runs `11×–17×` faster than Full Greedy at `n = 1,000` |
 
 ### Honest Limitations & Negative Results
@@ -43,13 +44,44 @@ See [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md) and [FINDINGS_WINS.md](FINDINGS_W
 
 ---
 
+## Quick Start & Reproducibility
+
+```bash
+# 1. (Optional) Compile the fast C99 shared library (-O3, zero warnings)
+gcc -O3 -shared -fPIC -Wall -Wextra -o csrc/liblensgraft.so csrc/lensgraft_core.c -lm
+
+# 2. Run the unit & regression test suite (2D Pentagon/Z-corridor, 3D n=7 gadget, MWT, C99 equivalence)
+python3 -m unittest discover -s tests -v
+
+# 3. Reproduce the core 2D TSPLIB, 3D Bipyramid, MWT Greedy, and C99 speedup tables
+python3 reproduce.py
+
+# 4. Run Phase 2 high-leverage benchmarks (Concorde .edg export, 3D clouds, GNN-TSP 20-NN comparison)
+python3 benchmarks/concorde_bench.py
+python3 benchmarks/real_3d_clouds.py
+python3 benchmarks/gnn_tsp_sparse.py
+
+# 5. (Optional) Fetch full external 2D/3D datasets and run the full benchmark suite (single-threaded)
+#    Timing methodology: 1 untimed warm-up pass (50 dummy points) + 5-run 20% trimmed mean (or --stat median)
+python3 benchmarks/fetch_data.py --group all
+python3 benchmarks/run_full_benchmarks.py --runs 5 --stat trimmed_mean
+python3 benchmarks/generate_phase2_charts.py
+```
+
+---
+
 ## Repository Contents
 
-* `lensgraft.py` — Python reference implementation
+* `lensgraft.py` — Standalone zero-dependency Python implementation (2D 2-Pass `lensGraft`, 3D Bipyramid `lensGraft`, MWT `lensGraft Greedy`, Bowyer-Watson 2D/3D Delaunay, Held-Karp exact TSP)
+* `csrc/lensgraft_core.c` & `lensgraft_c.py` — Fast C99 shared library and `ctypes` wrapper (with automatic pure-Python fallback)
+* `pyproject.toml` — Standard Python packaging (`pip install -e .`, `pytest`)
+* `tests/test_lensgraft.py` — Unit & regression test suite (`unittest` / `pytest` compatible)
+* `reproduce.py` — Single-command reproducible benchmark summary
+* `benchmarks/` — Phase 2 harnesses (`concorde_bench.py`, `real_3d_clouds.py`, `gnn_tsp_sparse.py`), external dataset fetcher (`fetch_data.py`, `DATASETS.md`), full benchmark runner (`run_full_benchmarks.py`), and chart generator (`generate_phase2_charts.py`)
+* `paper/lensgraft_preprint.tex` — Concise LaTeX preprint (linked to Zenodo DOI `10.5281/zenodo.24992310`)
 * `lkh_patch/lensgraft_lkh_patch.h` — Standalone C header (`-Wall -Wextra` clean) for optional LKH integration
-* `benchmark_tsplib.py`, `benchmark_literature.py`, `lkh_integration.py` — Reproducible benchmark scripts
 * `data/` — Official TSPLIB95 benchmark instances (`.tsp`, `.opt.tour`) and pre-computed `tsplib_results.json`
-* `figures/` — Publication-ready Pareto and timing figures (`10_*`–`15_*`, PNG & SVG)
+* `figures/` — Publication-ready Pareto and timing figures (`10_*`–`18_*`, PNG & SVG)
 * `TECHNICAL_REPORT.md`, `FINDINGS_WINS.md`, `RESEARCH_CHECKLIST.md` — Full documentation
 * `LICENSE` (MIT) & `ATTRIBUTIONS.md` — Licensing and third-party dataset/solver credits
 

@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{\texttt{lensGraft}: Sparse Geometric Triangulation Repair for 2D/3D Euclidean TSP and Minimum-Weight Triangulation}}
+\author{Brian Davis\\[0.4em]
+\small Repository: \url{https://github.com/sketchbook22/lensGraft}\\
+\small Zenodo Archive: \href{https://doi.org/10.5281/zenodo.24992310}{\texttt{doi:10.5281/zenodo.24992310}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \texttt{lensGraft}, a concise ($\sim 10$-line), spatial-index-free geometric candidate-set grafting operator on straight-line Euclidean graphs. In 2D, \texttt{lensGraft} locally approximates the global asymmetric empty-lens graph ($\Theta(u, v) \le \theta$) by adding crossing diagonals across common-neighbor edges whenever $\angle uav + \angle ubv \le \theta$. In 3D, a matching angular bipyramid heuristic grafts piercing edges across shared triangles whenever $\frac{1}{3}(\angle uav + \angle ubv + \angle ucv) \le \theta$. Running \textbf{two passes} of the same local operator ($240^\circ \to 215^\circ$ in 2D; $100^\circ \to 85^\circ$ or $105^\circ \to 95^\circ$ in 3D) automatically repairs multi-crossing Delaunay misses (2-crossing \emph{Pentagon Fans} and 3-crossing \emph{Z-corridors}) without special-case geometric enumeration or spatial indices.
+
+Across 40 official TSPLIB instances (14{,}048 exact optimal edges), 150 diverse synthetic 2D maps (74{,}955 edges), 148 provably exact 3D instances (5{,}180 certified optimal edges) plus 40{,}000 3D edges across Uniform, Clustered, and Surface Shell regimes, and 200 exact Minimum-Weight Triangulation (MWT) instances (6{,}394 edges), \texttt{2-Pass lensGraft} lies strictly on the Pareto frontier and dominates all tested pure geometric $O(n \log n)$ baselines at matched or higher degree (\texttt{Quadrant 2/3-NN}, \texttt{Fixed Yao-6/8}, \texttt{Delaunay + Q2NN}, \texttt{3D $k$-NN}, and \texttt{3D Octant 2-NN}). We also report honest negative results---including multi-seed LKH-2.0.9 validation showing stock LKH's \texttt{SUBGRADIENT = YES} and \texttt{DELAUNAY + 4 QUADRANT} already match or beat unranked \texttt{lensGraft} under \texttt{MAX\_CANDIDATES = 5}, as well as negative results in 8D--16D Euclidean spaces, non-Euclidean road networks, and LMT-Skeleton deletion cascades. Code, tests, and reproducible benchmarks are archived at \href{https://doi.org/10.5281/zenodo.24992310}{\texttt{doi:10.5281/zenodo.24992310}}.
+\end{abstract}
+
+\section{Introduction}
+Sparse geometric candidate graphs are a cornerstone of exact and heuristic Euclidean Traveling Salesman Problem (TSP) solvers, Minimum-Weight Triangulation (MWT) heuristics, and sparse Graph Neural Network (GNN) TSP architectures. While the 2D and 3D Delaunay triangulations ($DT$) capture over 99\% of optimal Euclidean TSP edges at minimal average degree ($\approx 5.86$ in 2D, $\approx 10.66$ in 3D), the remaining $<1\%$ of non-Delaunay optimal edges are disproportionately critical for closing optimality gaps. Existing remedies either blow up average degree (e.g., $20$-NN or Quadrant $3$-NN), require expensive $O(n^2)$ or solver-coupled constructions (e.g., LKH \texttt{ALPHA} or \texttt{POPMUSIC}), or rely on spatial indices ($k$-d trees).
+
+We introduce \texttt{lensGraft}, a triangulation-free local grafting operator that repairs Delaunay misses in two passes with $O(n \cdot d^3)$ worst-case complexity ($O(n)$ for bounded degree cap $d \le 40$) and zero spatial index.
+
+\section{Formal Definitions and Algorithms}
+
+\subsection{Global Asymmetric Empty-Lens Graph and 2D \texttt{lensGraft}}
+\begin{definition}[Asymmetric Empty-Lens Graph]
+For points $P \subset \mathbb{R}^2$ and distinct $u, v \in P$, let $L$ and $R$ denote the open half-planes strictly to the left and right of directed line $\overrightarrow{uv}$. Define the \emph{asymmetric empty-lens intrusion}
+\begin{equation}
+\Theta(u, v) = \max_{x \in P \cap L} \angle uxv + \max_{y \in P \cap R} \angle uyv,
+\end{equation}
+with $\max \emptyset = 0$, and assign $\Theta(u, v) = 360^\circ$ if any point lies on the open segment $\overline{uv}$. The \emph{global asymmetric empty-lens graph} is $G_\theta = \{(u, v) : \Theta(u, v) \le \theta\}$ for $\theta \in [180^\circ, 360^\circ)$.
+\end{definition}
+
+At $\theta = 180^\circ$, $G_\theta$ equals the weak Delaunay graph. Unlike symmetric circle-based $\beta$-skeletons~\cite{kirkpatrick1985}, $G_\theta$ allows the empty circle to tilt asymmetrically around intrusion depth rather than Order-$k$ Delaunay's intrusion count.
+
+\begin{algorithm}[t]
+\caption{One Triangulation-Free 2D \texttt{lensGraft} Pass}
+\label{alg:lg2d}
+\begin{algorithmic}[1]
+\Require Point set $P \subset \mathbb{R}^2$, graph $G = (V, E)$, angle threshold $\theta$, degree cap $d_{\max} = 40$
+\Ensure Augmented edge set $E'$
+\State $E_{\text{new}} \gets \emptyset$
+\ForAll{edge $(a, b) \in E$ with $\deg_G(a) \le d_{\max}$ and $\deg_G(b) \le d_{\max}$}
+    \State $C \gets \{ w \in N_G(a) \cap N_G(b) : \deg_G(w) \le d_{\max} \}$
+    \ForAll{unordered pairs $\{u, v\} \subseteq C$ with $(u, v) \notin E$}
+        \If{segments $\overline{ab}$ and $\overline{uv}$ properly intersect \textbf{and} $\angle uav + \angle ubv \le \theta$}
+            \State $E_{\text{new}} \gets E_{\text{new}} \cup \{(u, v)\}$
+        \EndIf
+    \EndFor
+\EndFor
+\State \Return $E \cup E_{\text{new}}$
+\end{algorithmic}
+\end{algorithm}
+
+Running Algorithm~\ref{alg:lg2d} for \textbf{two passes} starting from 2D Delaunay $DT$ with thresholds $\theta_1 = 240^\circ$ and $\theta_2 = 215^\circ$ automatically bridges 2-crossing \emph{Pentagon Fans} (two adjacent triangles sharing a hub) and 3-crossing \emph{Z-corridors} (alternating zigzag bars).
+
+\subsection{3D Bipyramid \texttt{lensGraft}}
+Let $T$ be the 3D Delaunay tetrahedralization of $P \subset \mathbb{R}^3$. Two adjacent tetrahedra $(a, b, c, u)$ and $(a, b, c, v)$ sharing interior triangle $\triangle abc$ form a \emph{3D bipyramid}. Motivated by the symmetric-pole case ($\angle uav = \angle ubv = \angle ucv = 90^\circ$), we apply:
+\begin{itemize}
+    \item \textbf{Pass 1} ($O(|T|)$ over interior faces; $O(n)$ expected for uniform clouds, $O(n^2)$ worst-case): Graft $(u, v)$ if open segment $\overline{uv}$ strictly pierces $\triangle abc$ and
+    \begin{equation}
+    \frac{1}{3}\big(\angle uav + \angle ubv + \angle ucv\big) \le \theta_1, \quad \theta_1 \in [95^\circ, 105^\circ].
+    \end{equation}
+    \item \textbf{Pass 2} ($O(|E| \cdot d^3)$ with degree cap $d_{\max} = 40$): On the resulting graph, for any triangle $(a, b, c)$ with two common neighbors $u, v$ where $\overline{uv}$ strictly pierces $\triangle abc$, graft $(u, v)$ if the mean face angle is $\le \theta_2$ ($\theta_2 \in [85^\circ, 95^\circ]$).
+\end{itemize}
+
+\section{Main Experimental Results}
+
+\subsection{2D TSP Candidate Recall and Native C Speed}
+Table~\ref{tab:2d_tsplib} summarizes recall across 40 official TSPLIB instances (14{,}048 exact optimal edges, avg $n = 351$). \texttt{2-Pass lensGraft ($240^\circ \to 215^\circ$)} achieves 99.922\% recall (11 misses) at 10.67 average degree, strictly dominating \texttt{Quadrant 2-NN}, \texttt{Delaunay + Q2NN}, and \texttt{Quadrant 3-NN}.
+
+\begin{table}[t]
+\centering
+\caption{2D candidate-set recall on 40 official TSPLIB instances (14{,}048 exact optimal edges).}
+\label{tab:2d_tsplib}
+\begin{tabular}{lrrr}
+\toprule
+Method & Avg Degree & Missed Edges & Recall (\%) \\
+\midrule
+Plain Delaunay ($DT$) & 5.86 & 103 & 99.267 \\
+Quadrant 2-NN & 10.13 & 54 & 99.616 \\
+Delaunay + Q2NN & 10.45 & 24 & 99.829 \\
+Quadrant 3-NN & 14.71 & 17 & 99.879 \\
+\textbf{2-Pass \texttt{lensGraft} ($240^\circ \to 215^\circ$)} & \textbf{10.67} & \textbf{11} & \textbf{99.922} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On 6 unseen PCB TSPLIB maps (\texttt{fl417}, \texttt{pr439}, \texttt{d493}, \texttt{p654}, \texttt{u724}, \texttt{d1291}; 4{,}018 exact edges), \texttt{2-Pass lensGraft} achieves 9.79 avg degree and 2 misses (99.950\%). Across 150 diverse synthetic maps (74{,}955 edges across 5 regimes), it achieves 11.19 avg degree and 61 misses (99.919\%, rescuing 92.3\% of non-Delaunay edges).
+
+In standalone C (\texttt{-O3}, Walk-BFS Delaunay + sparse adjacency lists) on $n = 10{,}000$ PCB instances, 2D Delaunay builds in 6.3\,ms and \texttt{2-Pass lensGraft} builds in 38.3\,ms. Inside LKH-2.0.9 (\texttt{CreateDelaunayCandidateSet.c}), \texttt{LKH\_2pass} builds in 120\,ms versus 8{,}870--9{,}100\,ms for \texttt{POPMUSIC} and $\sim 115{,}000$\,ms for \texttt{ALPHA}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{../figures/10_lensgraft_40tsplib_pareto.png}
+\caption{40-TSPLIB 2D Pareto frontier: average degree vs.\ missed optimal edges.}
+\label{fig:2d_pareto}
+\end{figure}
+
+\subsection{3D Bipyramid \texttt{lensGraft} and Exact Certification}
+In a 35{,}000-edge 2-regime sweep (Uniform + Clustered, $n = 35$), 37/40 (92.5\%) of 3D Delaunay misses pierce a single triangle face ($\max \text{mean face angle} = 104.4^\circ$), with minimal irreducible 3D non-Delaunay gadgets shrinking to $n = 7$. Table~\ref{tab:3d_pareto} reports the 40{,}000-edge 3-regime sweep (Uniform, Clustered, Surface Shell, $n = 40$).
+
+\begin{table}[t]
+\centering
+\caption{3D candidate-set recall across 40{,}000 edges (400 Uniform + 400 Clustered + 200 Surface Shell, $n = 40$).}
+\label{tab:3d_pareto}
+\begin{tabular}{lrrr}
+\toprule
+Method & Avg Degree & Missed Edges & Recall (\%) \\
+\midrule
+3D Delaunay & 10.66 & 52 & 99.870 \\
+3D 12-NN & 14.52 & 296 & 99.260 \\
+3D Octant 2-NN & 13.91 & 79 & 99.803 \\
+\textbf{2-Pass 3D Bipyramid ($100^\circ \to 85^\circ$)} & \textbf{13.57} & \textbf{11} & \textbf{99.973} \\
+\textbf{2-Pass 3D Bipyramid ($105^\circ \to 95^\circ$)} & \textbf{16.34} & \textbf{3} & \textbf{99.993} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exact 1-tree Branch-and-Bound certification on 148/150 maps (5{,}180 provably optimal 3D edges, $n = 35$) confirmed 100.000\% recall (0/5{,}180 misses) for both 1-Pass ($\le 100^\circ$, 13.00 deg) and 2-Pass ($100^\circ \to 85^\circ$, 14.12 deg), compared to 15 misses for 3D Delaunay, 35 for 3D 12-NN, and 6 for 3D Octant 2-NN. In native C (\texttt{-O3}, $n = 10{,}000$ Clustered 3D), Walk-BFS 3D Delaunay (72.1\,ms) + 1-Pass Bipyramid builds in 100.3\,ms (20.32 deg)---faster and sparser than 3D $k$-d tree Octant 2-NN (105.9\,ms, 22.26 deg).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{../figures/14_3d_bipyramid_pareto.png}
+\caption{40{,}000-edge 3D Pareto frontier comparing 3D Bipyramid \texttt{lensGraft} against $k$-NN and Octant 2-NN.}
+\label{fig:3d_pareto}
+\end{figure}
+
+\subsection{Cross-Domain Transfer: Minimum-Weight Triangulation (MWT)}
+Across 200 exact MWT instances ($n = 14$, 4 regimes, 6{,}394 exact edges), Plain Delaunay achieves 93.994\% recall (384 misses), while \texttt{2-Pass lensGraft ($240^\circ \to 215^\circ$)} reaches 99.781\% (14 misses; 100\% exact on 186/200 maps). Restricting Greedy Triangulation to \texttt{2-Pass lensGraft} edges (\texttt{lensGraft Greedy}, always valid since $\texttt{lensGraft} \supseteq DT$) lands within $+0.174\%$ of exact MWT (vs.\ $+2.285\%$ for Plain Delaunay). At $n = 1{,}000$, \texttt{lensGraft Greedy} runs $11\times$--$16.8\times$ faster than full $O(n^2 \log n)$ Greedy (88--94\,ms vs.\ 969--1{,}589\,ms) while staying within $+0.006\%$ on Clustered and $+0.31\%$ on Uniform maps.
+
+\subsection{Phase 2 High-Leverage Domains: Concorde, Real 3D Meshes/Proteins, and GNN-TSP}
+To bridge candidate recall to end-to-end solver and ML pipelines, the repository includes reproducible single-threaded harnesses (1 untimed warm-up + 5-run 20\% trimmed mean) in \texttt{benchmarks/}:
+\begin{itemize}
+    \item \textbf{Official 2D TSPLIB with Matched $k$-NN (16 maps, $n = 51$--$2{,}392$, 5{,}470 opt edges):} \texttt{2-Pass lensGraft} achieves 99.890\% recall (6 misses, 9.98 avg deg) versus Plain Delaunay's 99.415\% (32 misses, 5.69 deg) and matched-degree \texttt{scipy.KDTree} $k$-NN's 99.872\% (7 misses, 11.95 deg), with automated Concorde \texttt{.edg} export. On \texttt{pr2392} ($n = 2{,}392$), incremental build times are 23.4\,ms (DT), $+8.1$\,ms (Pass 1), and $+13.5$\,ms (Pass 2).
+    \item \textbf{Full Un-Subsampled Real 3D Meshes \& Proteins:} On the Stanford 3D Scanning Repository meshes (ground truth: \texttt{.ply} mesh face edges), \texttt{2-Pass 3D Bipyramid} raises recall from 98.59\% to \textbf{99.68\%} on Bunny ($35{,}947$ vertices, $104{,}288$ face edges) and from 95.92\% to \textbf{98.91\%} on Dragon ($437{,}645$ vertices, $1{,}309{,}256$ face edges). On RCSB PDB protein backbones (ground truth: sequential $C_\alpha$ edges $i \to i+1$), \texttt{1CRN}, \texttt{1GFL}, and \texttt{4HHB} hit 100.00\%, and on SARS-CoV-2 Spike \texttt{6VXX} ($2{,}916$ $C_\alpha$ atoms), \texttt{1-Pass}/\texttt{2-Pass lensGraft} reaches \textbf{99.794\%} at 19.9--20.8 deg---beating matched-degree \texttt{21-NN} (99.485\% at 23.9 deg).
+    \item \textbf{Neural / GNN-TSP Sparse Graphs:} Replacing standard symmetric 20-NN with \texttt{2-Pass lensGraft} reduces directed message-passing edges by $\mathbf{2.38\times}$ (22{,}470 vs.\ 53{,}584 across 18 bundled TSPLIB maps) while retaining 99.870\% optimal-edge recall.
+\end{itemize}
+
+\section{Dimensional Phase Map and Honest Negative Results}
+\begin{itemize}
+    \item \textbf{LKH-2.0.9 (\texttt{MAX\_CANDIDATES = 5}, \texttt{SUBGRADIENT = YES}):} Multi-seed validation (5 seeds, $n = 1{,}000$--$10{,}000$) shows stock LKH's \texttt{DELAUNAY} (and \texttt{DELAUNAY + 4 QUADRANT} under \texttt{SUBGRADIENT = NO}) already matches or outperforms unranked 2D \texttt{lensGraft}. An offline 1-tree $\alpha$-ranking penalty ($1.25\alpha + 0.05d$) reduced dropped optimal edges by 22\%--44\%, confirming that \texttt{lensGraft}'s primary value is as a high-recall candidate generator for exact solvers (Concorde), 3D geometry, MWT, and GNN-TSP rather than unranked LKH truncation.
+    \item \textbf{High Dimensions (8D--16D) \& Non-Euclidean Road Networks:} Concentration of orthogonality ($\sim 90^\circ$) causes empty-lens graphs to densify toward the complete graph; plain $k$-NN wins cleanly in 8D+ and non-Euclidean road metrics. (4D is the tipping point.)
+    \item \textbf{LMT-Skeleton:} Never feed an approximate candidate graph into LMT-Skeleton's deletion cascade ($14 \to 626$ misses due to domino elimination).
+\end{itemize}
+
+\section{Reproducibility and Software Availability}
+All pure-Python 2D/3D/MWT implementations (\texttt{lensgraft.py}), the C99 \texttt{ctypes} shared library (\texttt{csrc/lensgraft\_core.c}, \texttt{lensgraft\_c.py}), the LKH-2.0.9 C patch (\texttt{lkh\_patch/lensgraft\_lkh\_patch.h}), unit tests (\texttt{tests/test\_lensgraft.py}), and benchmark runners (\texttt{reproduce.py}, \texttt{benchmarks/}) are MIT-licensed and archived on Zenodo at \href{https://doi.org/10.5281/zenodo.24992310}{\texttt{doi:10.5281/zenodo.24992310}}.
+
+\begin{thebibliography}{9}
+\bibitem{kirkpatrick1985}
+D.~G.~Kirkpatrick and J.~D.~Radke, ``A framework for computational morphology,'' \emph{Computational Geometry}, pp.~217--248, 1985.
+
+\bibitem{reinelt1991}
+G.~Reinelt, ``TSPLIB---A Traveling Salesman Problem Library,'' \emph{ORSA Journal on Computing}, vol.~3, no.~4, pp.~376--384, 1991.
+
+\bibitem{helsgaun2000}
+K.~Helsgaun, ``An effective implementation of the Lin--Kernighan traveling salesman heuristic,'' \emph{European Journal of Operational Research}, vol.~126, no.~1, pp.~106--130, 2000.
+
+\bibitem{dwyer1991}
+R.~A.~Dwyer, ``Higher-dimensional Voronoi diagrams in linear expected time,'' \emph{Discrete \& Computational Geometry}, vol.~6, pp.~343--367, 1991.
+
+\bibitem{das1989}
+G.~Das and D.~Joseph, ``Which triangulations approximate the complete graph?'' \emph{Optimal Algorithms}, LNCS 401, pp.~168--192, 1989.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="460" viewBox="0 0 1040 460">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  .title { font: bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+  .sub { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4b5563; }
+  .panel { font: bold 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937; }
+  .lbl { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #374151; }
+  .val { font: bold 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+</style>
+<text x="28" y="32" class="title">2D TSPLIB External Benchmark (16 Official Maps with .opt.tour, n = 51 to 2,392)</text>
+<text x="28" y="50" class="sub">Single-threaded | 1 untimed warm-up + 5-run 20% trimmed mean | Incremental stage timings (dt_ms, +pass1_ms, +pass2_ms)</text>
+<rect x="35" y="75" width="455" height="340" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="51" y="99" class="panel">Total Missed Optimal Edges (out of 5,322 edges)</text>
+<rect x="83" y="160" width="88" height="190" rx="4" fill="#94a3b8"/>
+<text x="127.0" y="154" text-anchor="middle" class="val">32 (99.40%)</text>
+<text x="127.0" y="368" text-anchor="middle" class="lbl">Plain Delaunay</text>
+<text x="127.0" y="384" text-anchor="middle" class="sub">avg 5.69 deg</text>
+<rect x="216" y="315" width="88" height="35" rx="4" fill="#2563eb"/>
+<text x="260.0" y="309" text-anchor="middle" class="val">6 (99.89%)</text>
+<text x="260.0" y="368" text-anchor="middle" class="lbl">2-Pass lensGraft</text>
+<text x="260.0" y="384" text-anchor="middle" class="sub">avg 9.98 deg</text>
+<rect x="349" y="309" width="88" height="41" rx="4" fill="#f59e0b"/>
+<text x="393.0" y="303" text-anchor="middle" class="val">7 (99.87%)</text>
+<text x="393.0" y="368" text-anchor="middle" class="lbl">Matched k-NN</text>
+<text x="393.0" y="384" text-anchor="middle" class="sub">avg 11.88 deg</text>
+<line x1="59" y1="350" x2="466" y2="350" stroke="#cbd5e1"/>
+<rect x="515" y="75" width="495" height="340" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+<text x="531" y="99" class="panel">Incremental Build Time (ms): DT + Pass 1 + Pass 2 vs. k-NN</text>
+<text x="531" y="155" class="lbl">a280 (n=280)</text>
+<rect x="610" y="137" width="17.6" height="15" fill="#94a3b8"/>
+<rect x="627.6" y="137" width="4.6" height="15" fill="#60a5fa"/>
+<rect x="632.2" y="137" width="7.0" height="15" fill="#2563eb"/>
+<text x="645.2" y="148" class="val">4.5 ms</text>
+<rect x="610" y="156" width="11.6" height="15" fill="#f59e0b"/>
+<text x="627.6" y="167" class="val">1.8 ms</text>
+<text x="531" y="211" class="lbl">pcb442 (n=442)</text>
+<rect x="610" y="193" width="28.1" height="15" fill="#94a3b8"/>
+<rect x="638.1" y="193" width="7.3" height="15" fill="#60a5fa"/>
+<rect x="645.4" y="193" width="11.1" height="15" fill="#2563eb"/>
+<text x="662.6" y="204" class="val">7.2 ms</text>
+<rect x="610" y="212" width="18.4" height="15" fill="#f59e0b"/>
+<text x="634.4" y="223" class="val">2.9 ms</text>
+<text x="531" y="267" class="lbl">pr1002 (n=1002)</text>
+<rect x="610" y="249" width="65.0" height="15" fill="#94a3b8"/>
+<rect x="675.0" y="249" width="20.7" height="15" fill="#60a5fa"/>
+<rect x="695.6" y="249" width="38.8" height="15" fill="#2563eb"/>
+<text x="740.4" y="260" class="val">19.3 ms</text>
+<rect x="610" y="268" width="50.7" height="15" fill="#f59e0b"/>
+<text x="666.7" y="279" class="val">7.9 ms</text>
+<text x="531" y="323" class="lbl">pr2392 (n=2392)</text>
+<rect x="610" y="305" width="150.7" height="15" fill="#94a3b8"/>
+<rect x="760.7" y="305" width="52.2" height="15" fill="#60a5fa"/>
+<rect x="812.9" y="305" width="87.1" height="15" fill="#2563eb"/>
+<text x="906.0" y="316" class="val">45.0 ms</text>
+<rect x="610" y="324" width="119.1" height="15" fill="#f59e0b"/>
+<text x="735.1" y="335" class="val">18.5 ms</text>
+<rect x="535" y="382" width="11" height="11" rx="2" fill="#94a3b8"/>
+<text x="550" y="391" class="lbl">DT</text>
+<rect x="645" y="382" width="11" height="11" rx="2" fill="#60a5fa"/>
+<text x="660" y="391" class="lbl">+Pass 1</text>
+<rect x="755" y="382" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="770" y="391" class="lbl">+Pass 2</text>
+<rect x="865" y="382" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="880" y="391" class="lbl">scipy.KDTree k-NN</text>
+</svg>
